@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINRISK CORE — Gobernanza Contable &amp; Control de Riesgo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <style>
+        /* ==========================================================================
+           FINRISK CORE — Formal Institutional Accounting & Risk Governance Theme
+           Palette: Elegant Charcoal Slate, Deep Forest Emerald & Crisp Ledger Ivory
+           ========================================================================== */
+        :root {
+            /* Elegant Dark Charcoal & Slate Grays */
+            --charcoal-abyss: #0d0e10;
+            --charcoal-deep: #141518;
+            --charcoal-panel: #1d1f23;
+            --charcoal-elevated: #2a2d32;
+            --pewter-gray: #a6abb3;
+            --silver-light: #d8dce2;
+
+            /* Dark Forest & Institutional Greens */
+            --emerald-abyss: #041f18;
+            --emerald-deep: #073328;
+            --emerald-forest: #0b4a3a;
+            --emerald-hover: #08392d;
+            --emerald-mint: #34d399;
+            --emerald-ink: #074737;
+
+            /* Crisp Accounting Ledger Whites & Ivory */
+            --ledger-paper: #f7f6f1;
+            --ledger-card: #fcfbf8;
+            --white-pure: #ffffff;
+            --ink-primary: #16171a;
+            --ink-secondary: #52565e;
+            --rule-light: #dcd9d0;
+            --rule-strong: #23262b;
+
+            /* Subtle Institutional Accents & Hairlines */
+            --brass-muted: #c9ab72;
+            --line-dark: rgba(216, 220, 226, 0.14);
+            --line-dark-strong: rgba(216, 220, 226, 0.28);
+            --text-light: #f4f4f2;
+            --text-light-muted: #9ba0a8;
+
+            /* Semantic Risk Alerts */
+            --alert-crimson: #991b1b;
+            --alert-amber: #92400e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans 3', Georgia, 'Times New Roman', serif;
+            background-color: var(--charcoal-abyss);
+            background-image:
+                radial-gradient(circle at 82% 12%, rgba(7, 51, 40, 0.40) 0%, transparent 46%),
+                radial-gradient(circle at 14% 38%, rgba(45, 48, 54, 0.50) 0%, transparent 52%),
+                radial-gradient(circle at 75% 88%, rgba(7, 51, 40, 0.24) 0%, transparent 45%);
+            color: var(--text-light);
+            line-height: 1.56;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Formal Editorial Serif Headings */
+        .serif-display {
+            font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+        }
+
+        /* Precision Tabular Accounting Numerals */
+        .tabular-num {
+            font-variant-numeric: tabular-nums lining-nums;
+            font-feature-settings: "tnum" 1, "lnum" 1;
+        }
+
+        /* ==========================================================================
+           Top Institutional Navigation Bar
+           ========================================================================== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(13, 14, 16, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line-dark);
+        }
+
+        .topbar-inner {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 13px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .brand-sig {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.32rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: var(--white-pure);
+            padding-right: 16px;
+            border-right: 1px solid var(--line-dark-strong);
+        }
+
+        .brand-sig span {
+            color: var(--brass-muted);
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin-left: 7px;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+
+        .nav-index {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--text-light-muted);
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+
+        .nav-index .idx-num {
+            color: var(--brass-muted);
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        .nav-index:hover {
+            color: var(--white-pure);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Status Pill */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.73rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 4px 11px;
+            border-radius: 2px;
+            border: 1px solid rgba(52, 211, 153, 0.30);
+            background-color: var(--emerald-deep);
+            color: #d1fae5;
+        }
+
+        .status-pill .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--emerald-mint);
+        }
+
+        .status-pill.status-blocked {
+            background-color: #3f0d12;
+            border-color: rgba(248, 113, 113, 0.45);
+            color: #fee2e2;
+        }
+
+        .status-pill.status-blocked .dot {
+            background-color: #f87171;
+        }
+
+        .editorial-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--silver-light);
+            text-decoration: none;
+            border-bottom: 1px solid var(--line-dark-strong);
+            padding-bottom: 2px;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .editorial-link:hover {
+            color: var(--white-pure);
+            border-bottom-color: var(--emerald-mint);
+        }
+
+        .btn-emerald-solid {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--emerald-forest);
+            color: var(--white-pure);
+            border: 1px solid rgba(52, 211, 153, 0.32);
+            padding: 8px 16px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            border-radius: 3px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-emerald-solid:hover {
+            background-color: var(--emerald-hover);
+        }
+
+        .btn-charcoal-solid {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            background-color: var(--charcoal-panel);
+            color: var(--white-pure);
+            border: 1px solid var(--charcoal-elevated);
+            padding: 11px 16px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-charcoal-solid:hover {
+            background-color: var(--charcoal-elevated);
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 11px 16px;
+        }
+
+        /* ==========================================================================
+           Main Page Container
+           ========================================================================== */
+        .page-wrapper {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 38px 28px 72px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 54px;
+        }
+
+        /* ==========================================================================
+           SECTION 01: Executive Accounting Spec Sheet & Emerald/Ivory Split Card
+           ========================================================================== */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 0.94fr 1.26fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        @media (max-width: 1040px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .spec-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-counter {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-light-muted);
+            letter-spacing: 0.08em;
+        }
+
+        .counter-bright {
+            color: var(--emerald-mint);
+            font-weight: 700;
+        }
+
+        .display-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.65rem, 4.3vw, 3.85rem);
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            line-height: 1.02;
+            color: var(--white-pure);
+            margin-bottom: 8px;
+        }
+
+        .display-subtitle {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--brass-muted);
+            margin-bottom: 24px;
+        }
+
+        /* Architectural Spec Sheet Table */
+        .spec-table {
+            border-top: 1px solid var(--line-dark-strong);
+            margin-bottom: 20px;
+        }
+
+        .spec-row {
+            display: grid;
+            grid-template-columns: 128px 1fr;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line-dark);
+            align-items: baseline;
+        }
+
+        .spec-key {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            color: var(--text-light-muted);
+            text-transform: uppercase;
+        }
+
+        .spec-val {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .risk-meter-box {
+            margin-bottom: 18px;
+            background-color: rgba(20, 21, 24, 0.82);
+            border: 1px solid var(--line-dark);
+            padding: 13px 15px;
+            border-radius: 3px;
+        }
+
+        .risk-meter-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--pewter-gray);
+            margin-bottom: 8px;
+        }
+
+        .meter-track {
+            width: 100%;
+            height: 6px;
+            background-color: var(--charcoal-abyss);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background-color: var(--emerald-mint);
+            transition: width 0.3s ease, background-color 0.25s ease;
+        }
+
+        .spec-description {
+            font-size: 0.95rem;
+            color: var(--text-light-muted);
+            line-height: 1.64;
+            margin-bottom: 22px;
+        }
+
+        .editorial-link-lg {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--white-pure);
+            text-decoration: none;
+            border-bottom: 1px solid var(--emerald-mint);
+            padding-bottom: 4px;
+            transition: color 0.15s ease;
+        }
+
+        .editorial-link-lg:hover {
+            color: var(--emerald-mint);
+        }
+
+        /* Viewfinder Frame with Corner Brackets */
+        .viewfinder-frame {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .viewfinder-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--text-light-muted);
+        }
+
+        .viewfinder-body {
+            position: relative;
+            padding: 14px;
+            border: 1px solid var(--line-dark);
+            background-color: rgba(20, 21, 24, 0.86);
+        }
+
+        .corner-tl, .corner-tr, .corner-bl, .corner-br {
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            border-color: var(--pewter-gray);
+            border-style: solid;
+            pointer-events: none;
+        }
+
+        .corner-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+        .corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+        .corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+        .corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+        /* Split Showcase Card: Deep Forest Emerald + Crisp Ledger Ivory */
+        .split-showcase {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            border-radius: 4px;
+            overflow: hidden;
+            min-height: 365px;
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.54);
+            border: 1px solid rgba(52, 211, 153, 0.22);
+        }
+
+        @media (max-width: 680px) {
+            .split-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .showcase-emerald {
+            background: linear-gradient(155deg, #0a4234 0%, #05231b 100%);
+            padding: 26px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid rgba(52, 211, 153, 0.18);
+        }
+
+        .showcase-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #d1fae5;
+        }
+
+        .tag-num {
+            font-size: 0.72rem;
+            font-weight: 700;
+            background-color: rgba(52, 211, 153, 0.18);
+            color: var(--emerald-mint);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            padding: 1px 7px;
+            border-radius: 2px;
+        }
+
+        .showcase-hero-number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.45rem, 3.6vw, 3.25rem);
+            font-weight: 700;
+            color: var(--white-pure);
+            letter-spacing: -0.01em;
+            line-height: 1.05;
+            margin: 16px 0 4px 0;
+        }
+
+        .showcase-sub {
+            font-size: 0.86rem;
+            color: #a7f3d0;
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .showcase-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(209, 250, 229, 0.2);
+        }
+
+        .mini-label {
+            display: block;
+            font-size: 0.69rem;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            color: #a7f3d0;
+            opacity: 0.85;
+            margin-bottom: 3px;
+        }
+
+        .mini-val {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--white-pure);
+        }
+
+        .mini-foot {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--brass-muted);
+            margin-top: 3px;
+        }
+
+        /* Crisp Accounting Ledger Paper Right Half */
+        .showcase-ledger {
+            background-color: var(--ledger-paper);
+            color: var(--ink-primary);
+            padding: 24px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .ledger-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--rule-strong);
+        }
+
+        .ledger-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--ink-secondary);
+            text-transform: uppercase;
+        }
+
+        .ledger-badge {
+            font-size: 0.8rem;
+            color: var(--charcoal-panel);
+        }
+
+        .ledger-status-box {
+            padding: 8px 12px;
+            border-radius: 2px;
+            font-size: 0.84rem;
+            border-left: 3px solid var(--emerald-forest);
+            background-color: #e6f2ee;
+            color: var(--emerald-abyss);
+        }
+
+        .ledger-status-box.status-box-warn {
+            border-left-color: var(--alert-amber);
+            background-color: #fef3c7;
+            color: #78350f;
+        }
+
+        .ledger-status-box.status-box-crit {
+            border-left-color: var(--alert-crimson);
+            background-color: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        .ledger-checklist {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ledger-checklist li {
+            padding: 9px 0;
+            border-bottom: 1px solid var(--rule-light);
+            font-size: 0.85rem;
+            color: var(--ink-primary);
+            line-height: 1.48;
+        }
+
+        .ledger-checklist li::before {
+            content: "§ ";
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--emerald-forest);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* ==========================================================================
+           Section Dividers
+           ========================================================================== */
+        .section-block {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .section-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line-dark-strong);
+        }
+
+        .section-label {
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.09em;
+            color: var(--pewter-gray);
+        }
+
+        /* ==========================================================================
+           SECTION 02: Charts Grid
+           ========================================================================== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 960px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-box-dark {
+            background-color: var(--charcoal-deep);
+        }
+
+        .chart-canvas-wrap {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           SECTION 03: Operational Console & Accounting Matrix
+           ========================================================================== */
+        .operations-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .operations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ledger-panel {
+            background-color: var(--ledger-paper);
+            color: var(--ink-primary);
+            border-radius: 4px;
+            padding: 26px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.44);
+            border-top: 3px solid var(--emerald-forest);
+        }
+
+        .ledger-panel h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-top: 2px;
+            line-height: 1.15;
+        }
+
+        .ledger-panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--rule-light);
+        }
+
+        .pill-outline-dark {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            padding: 3px 9px;
+            border: 1px solid var(--rule-strong);
+            border-radius: 2px;
+            color: var(--rule-strong);
+            background-color: var(--white-pure);
+        }
+
+        /* Accounting Tabs */
+        .editorial-tabs {
+            display: flex;
+            border-bottom: 1.5px solid var(--rule-light);
+            margin-bottom: 20px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ed-tab {
+            background: transparent;
+            border: none;
+            border-bottom: 2.5px solid transparent;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            margin-bottom: -1.5px;
+            transition: all 0.15s ease;
+        }
+
+        .ed-tab span {
+            font-size: 0.76rem;
+            font-weight: 700;
+            margin-right: 4px;
+            color: var(--emerald-ink);
+        }
+
+        .ed-tab:hover {
+            color: var(--ink-primary);
+        }
+
+        .ed-tab.active {
+            color: var(--charcoal-panel);
+            border-bottom-color: var(--emerald-forest);
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Forms inside Ledger Panel */
+        .ed-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 560px) {
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field label {
+            font-size: 0.73rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--ink-secondary);
+        }
+
+        .ledger-panel input[type="text"],
+        .ledger-panel input[type="number"],
+        .ledger-panel input[type="date"],
+        .ledger-panel select {
+            width: 100%;
+            padding: 9px 11px;
+            background-color: var(--white-pure);
+            color: var(--ink-primary);
+            border: 1px solid #c3bfb3;
+            border-radius: 3px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .ledger-panel input:focus,
+        .ledger-panel select:focus {
+            border-color: var(--emerald-forest);
+            box-shadow: 0 0 0 2px rgba(11, 74, 58, 0.14);
+        }
+
+        .chip-row {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .ed-chip {
+            background-color: var(--white-pure);
+            border: 1px solid #c3bfb3;
+            color: var(--ink-primary);
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .ed-chip:hover {
+            background-color: var(--emerald-forest);
+            color: var(--white-pure);
+            border-color: var(--emerald-forest);
+        }
+
+        .ed-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--ink-primary);
+            cursor: pointer;
+        }
+
+        .excel-spec-note {
+            background-color: var(--white-pure);
+            border-left: 3px solid var(--emerald-forest);
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            color: var(--ink-primary);
+            margin-bottom: 14px;
+        }
+
+        .excel-spec-note strong.col-name {
+            color: var(--emerald-ink);
+            font-weight: 700;
+        }
+
+        .ed-dropzone {
+            border: 1.5px dashed #999488;
+            background-color: var(--white-pure);
+            padding: 24px 16px;
+            border-radius: 3px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .ed-dropzone:hover,
+        .ed-dropzone.dragover {
+            border-color: var(--emerald-forest);
+            background-color: #ebf5f1;
+        }
+
+        .dz-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            background-color: var(--charcoal-panel);
+            color: var(--white-pure);
+            padding: 2px 9px;
+            border-radius: 2px;
+        }
+
+        .dz-title {
+            font-size: 0.92rem;
+            color: var(--ink-primary);
+        }
+
+        .dz-sub {
+            font-size: 0.8rem;
+            color: var(--ink-secondary);
+        }
+
+        .ed-dropzone input[type="file"] {
+            display: none;
+        }
+
+        .feedback-msg {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .feedback-ok {
+            color: var(--emerald-ink);
+        }
+
+        .feedback-err {
+            color: var(--alert-crimson);
+        }
+
+        /* ==========================================================================
+           Formal Double-Ruled Accounting Tables
+           ========================================================================== */
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        .ed-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            background-color: var(--white-pure);
+            border: 1px solid var(--rule-light);
+        }
+
+        .ed-table thead {
+            background-color: #f0eee8;
+        }
+
+        .ed-table th {
+            text-align: left;
+            padding: 10px 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--charcoal-panel);
+            border-bottom: 2px solid var(--rule-strong);
+        }
+
+        .ed-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e6e3da;
+            color: var(--ink-primary);
+        }
+
+        .ed-table tbody tr:nth-child(even) {
+            background-color: #faf9f6;
+        }
+
+        .ed-table tbody tr:hover {
+            background-color: #eef4f2;
+        }
+
+        .num {
+            text-align: right !important;
+        }
+
+        .center {
+            text-align: center !important;
+        }
+
+        .empty-row {
+            text-align: center;
+            color: var(--ink-secondary) !important;
+            padding: 24px !important;
+            font-style: italic;
+        }
+
+        .val-green {
+            color: var(--emerald-ink) !important;
+            font-weight: 700;
+        }
+
+        .val-charcoal {
+            color: var(--charcoal-panel) !important;
+            font-weight: 700;
+        }
+
+        .val-red {
+            color: var(--alert-crimson) !important;
+            font-weight: 700;
+        }
+
+        .flow-tag {
+            display: inline-block;
+            font-size: 0.71rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 2px 8px;
+            border-radius: 2px;
+        }
+
+        .flow-tag-in {
+            background-color: #d1fae5;
+            color: var(--emerald-abyss);
+            border: 1px solid #a7f3d0;
+        }
+
+        .flow-tag-out {
+            background-color: #e6e7ea;
+            color: #23262b;
+            border: 1px solid #c8cbd1;
+        }
+
+        .src-pill {
+            font-size: 0.73rem;
+            font-weight: 600;
+            padding: 2px 7px;
+            border: 1px solid #c3bfb3;
+            border-radius: 2px;
+            background-color: var(--ledger-paper);
+            color: var(--ink-secondary);
+        }
+
+        .flag-exceed {
+            display: inline-block;
+            margin-left: 6px;
+            font-size: 0.69rem;
+            font-weight: 700;
+            background-color: #fee2e2;
+            color: var(--alert-crimson);
+            padding: 1px 6px;
+            border-radius: 2px;
+        }
+
+        .row-risk-flag {
+            background-color: rgba(153, 27, 27, 0.06) !important;
+        }
+
+        /* Ledger Toolbar */
+        .ledger-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--rule-light);
+        }
+
+        .ledger-filters {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ed-search {
+            width: 235px !important;
+        }
+
+        .ed-select-sm {
+            width: auto !important;
+        }
+
+        .btn-danger-clean {
+            background-color: transparent;
+            border: 1px solid var(--alert-crimson);
+            color: var(--alert-crimson);
+            padding: 8px 13px;
+            border-radius: 3px;
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-danger-clean:hover {
+            background-color: var(--alert-crimson);
+            color: var(--white-pure);
+        }
+
+        .btn-del-sm {
+            background: transparent;
+            border: 1px solid #c3bfb3;
+            color: var(--ink-secondary);
+            padding: 3px 9px;
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .btn-del-sm:hover {
+            border-color: var(--alert-crimson);
+            color: var(--alert-crimson);
+        }
+
+        /* ==========================================================================
+           SECTION 05: Formal User Guide & Operational Manual (Footer Section)
+           ========================================================================== */
+        .guide-shell {
+            background-color: var(--charcoal-panel);
+            border: 1px solid var(--line-dark-strong);
+            border-top: 3px solid var(--brass-muted);
+            border-radius: 4px;
+            padding: 34px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .guide-intro {
+            border-bottom: 1px solid var(--line-dark);
+            padding-bottom: 18px;
+        }
+
+        .guide-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.05rem;
+            font-weight: 700;
+            color: var(--white-pure);
+            line-height: 1.12;
+            margin-bottom: 6px;
+        }
+
+        .guide-lead {
+            font-size: 0.96rem;
+            color: var(--text-light-muted);
+            max-width: 860px;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 1020px) {
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .guide-card {
+            background-color: var(--charcoal-deep);
+            border: 1px solid var(--line-dark);
+            padding: 22px 20px;
+            border-radius: 3px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .guide-card-num {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--brass-muted);
+            text-transform: uppercase;
+        }
+
+        .guide-card h4 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white-pure);
+            line-height: 1.15;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--line-dark);
+        }
+
+        .guide-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.89rem;
+            color: var(--silver-light);
+            line-height: 1.52;
+        }
+
+        .guide-list li strong {
+            color: var(--white-pure);
+        }
+
+        .guide-pill-ref {
+            display: inline-block;
+            background-color: var(--emerald-deep);
+            color: #d1fae5;
+            border: 1px solid rgba(52, 211, 153, 0.30);
+            padding: 1px 7px;
+            border-radius: 2px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .guide-pill-dark {
+            display: inline-block;
+            background-color: var(--charcoal-elevated);
+            color: var(--white-pure);
+            border: 1px solid var(--line-dark-strong);
+            padding: 1px 7px;
+            border-radius: 2px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .guide-footer-note {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line-dark);
+            font-size: 0.82rem;
+            color: var(--text-light-muted);
+        }
+
+        /* Toast Notifications */
+        .toast-stack {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .toast {
+            background-color: var(--charcoal-panel);
+            color: var(--white-pure);
+            border: 1px solid var(--line-dark-strong);
+            border-left: 4px solid var(--emerald-mint);
+            padding: 12px 16px;
+            border-radius: 3px;
+            font-size: 0.86rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+            max-width: 360px;
+        }
+
+        .toast-error {
+            border-left-color: #f87171;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Institutional Navigation Bar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <div class="brand-sig">FinRisk <span>Gobernanza Contable</span></div>
+                <a href="#sec-telemetria" class="nav-index"><span class="idx-num">01</span> BALANCE &amp; CONTROL</a>
+                <a href="#sec-analitica" class="nav-index"><span class="idx-num">02</span> ESTADOS GRÁFICOS</a>
+                <a href="#sec-operaciones" class="nav-index"><span class="idx-num">03</span> ASIENTOS &amp; EXCEL</a>
+                <a href="#sec-libro" class="nav-index"><span class="idx-num">04</span> LIBRO MAYOR</a>
+                <a href="#sec-guia" class="nav-index"><span class="idx-num">05</span> GUÍA DE USO</a>
+            </div>
+            <div class="topbar-right">
+                <span class="status-pill status-active">
+                    <span class="dot"></span> AUDITORÍA ACTIVA
+                </span>
+                <a href="/api/template" class="editorial-link">Plantilla .xlsx <span aria-hidden="true">↗</span></a>
+                <a href="/api/export" class="btn-emerald-solid">Exportar Estado .xlsx <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <!-- SECTION 01: EXECUTIVE ACCOUNTING TELEMETRY & SPLIT SHOWCASE -->
+        <section id="sec-telemetria" class="hero-grid">
+            <!-- Left Column: Institutional Accounting Spec Sheet -->
+            <div class="spec-column">
+                <div class="spec-top-row">
+                    <span class="section-counter"><strong class="counter-bright">01</strong> / 05</span>
+                    <span id="circuitBreakerBadge" class="status-pill status-active">
+                        <span class="dot"></span> CIRCUIT BREAKER: ACTIVO
+                    </span>
+                </div>
+
+                <h1 class="display-title serif-display">Control Contable &amp; Riesgo</h1>
+                <div class="display-subtitle">Sistema de Gobernanza Financiera y Auditoría de Flujos</div>
+
+                <div class="spec-table">
+                    <div class="spec-row">
+                        <span class="spec-key">Arquitectura</span>
+                        <span class="spec-val">Libro Mayor Digital &amp; Motor de Límites Diarios</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-key">Fuentes</span>
+                        <span class="spec-val">Asiento Manual + Conciliación Excel (.xlsx / .csv)</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-key">Dictamen</span>
+                        <span class="spec-val" id="riskLevelText">NORMAL — DENTRO DE PARÁMETROS</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-key">Cupo Diario</span>
+                        <span class="spec-val tabular-num" id="kpiDailyUsage">0.0% consumido</span>
+                    </div>
+                </div>
+
+                <!-- Progress Meter Bar -->
+                <div class="risk-meter-box">
+                    <div class="risk-meter-meta">
+                        <span>EJECUCIÓN DE TECHO DIARIO DE EGRESOS / PÉRDIDA</span>
+                        <span id="bannerPctLabel" class="tabular-num">0.0%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div id="dailyRiskProgressBar" class="meter-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <p class="spec-description">
+                    Entorno de supervisión contable y gestión de exposición. Evalúa cada asiento contra los umbrales de capital establecidos, activa bloqueos preventivos ante desviaciones diarias y consolida balances en tiempo real.
+                </p>
+
+                <div class="spec-actions">
+                    <a href="#sec-operaciones" class="editorial-link-lg">Registrar asiento contable o cargar libro Excel <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+
+            <!-- Right Column: Viewfinder Frame with Deep Forest Emerald + Crisp Ledger Ivory Split Panel -->
+            <div class="viewfinder-frame">
+                <div class="viewfinder-header">
+                    <span>ESTADO FINANCIERO CONSOLIDADO — FIG. 01</span>
+                    <span>CORTE EN TIEMPO REAL</span>
+                </div>
+
+                <div class="viewfinder-body">
+                    <span class="corner-tl" aria-hidden="true"></span>
+                    <span class="corner-tr" aria-hidden="true"></span>
+                    <span class="corner-bl" aria-hidden="true"></span>
+                    <span class="corner-br" aria-hidden="true"></span>
+
+                    <div class="split-showcase">
+                        <!-- Deep Forest Emerald Half -->
+                        <div class="showcase-emerald">
+                            <div class="showcase-tag">
+                                <span class="tag-num">01</span> PATRIMONIO / BALANCE NETO
+                            </div>
+                            <div class="showcase-hero-number tabular-num" id="kpiNetBalance">$0.00</div>
+                            <div class="showcase-sub" id="kpiCapitalInfo">Capital base inicial: $0.00</div>
+
+                            <div class="showcase-mini-grid">
+                                <div class="mini-stat">
+                                    <span class="mini-label">CRÉDITOS / INGRESOS</span>
+                                    <strong class="mini-val tabular-num" id="kpiTotalInflow">$0.00</strong>
+                                    <small class="mini-foot tabular-num" id="kpiTodayInflow">Hoy: $0.00</small>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="mini-label">DÉBITOS / EGRESOS HOY</span>
+                                    <strong class="mini-val tabular-num" id="kpiTodayOutflow">$0.00</strong>
+                                    <small class="mini-foot tabular-num" id="kpiSingleLimitInfo">Límite op: $0.00</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Crisp Accounting Ledger Paper Half -->
+                        <div class="showcase-ledger">
+                            <div class="ledger-header">
+                                <span class="ledger-eyebrow">Dictamen de Auditoría</span>
+                                <span class="ledger-badge" id="maxSingleTag">Máx. Partida: <strong id="kpiMaxSingle" class="tabular-num">$0.00</strong></span>
+                            </div>
+
+                            <div id="riskBanner" class="ledger-status-box status-box-normal">
+                                <strong>Observaciones de Control Interno</strong>
+                            </div>
+
+                            <ul id="alertsList" class="ledger-checklist">
+                                <li>Todos los indicadores operan dentro de los límites establecidos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02: TECHNICAL ANALYTICS (CHARTS) -->
+        <section id="sec-analitica" class="section-block">
+            <div class="section-header-bar">
+                <span class="section-counter"><strong class="counter-bright">02</strong> / 05</span>
+                <span class="section-label">ESTADOS GRÁFICOS DE EVOLUCIÓN PATRIMONIAL Y PARTIDAS</span>
+            </div>
+
+            <div class="charts-grid">
+                <div class="viewfinder-frame">
+                    <div class="viewfinder-header">
+                        <span>FIG. 02 — CURVA DE EVOLUCIÓN DE CAPITAL</span>
+                        <span>SERIE CRONOLÓGICA</span>
+                    </div>
+                    <div class="viewfinder-body chart-box-dark">
+                        <span class="corner-tl" aria-hidden="true"></span>
+                        <span class="corner-tr" aria-hidden="true"></span>
+                        <span class="corner-bl" aria-hidden="true"></span>
+                        <span class="corner-br" aria-hidden="true"></span>
+                        <div class="chart-canvas-wrap" id="cashflowWrap">
+                            <canvas id="cashflowChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="viewfinder-frame">
+                    <div class="viewfinder-header">
+                        <span>FIG. 03 — BALANZA POR CENTRO DE COSTO</span>
+                        <span>INGRESOS VS EGRESOS</span>
+                    </div>
+                    <div class="viewfinder-body chart-box-dark">
+                        <span class="corner-tl" aria-hidden="true"></span>
+                        <span class="corner-tr" aria-hidden="true"></span>
+                        <span class="corner-bl" aria-hidden="true"></span>
+                        <span class="corner-br" aria-hidden="true"></span>
+                        <div class="chart-canvas-wrap" id="categoryWrap">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 03: OPERATIONAL CONSOLE & ACCOUNTING MATRIX -->
+        <section id="sec-operaciones" class="section-block">
+            <div class="section-header-bar">
+                <span class="section-counter"><strong class="counter-bright">03</strong> / 05</span>
+                <span class="section-label">REGISTRO DE ASIENTOS, CONCILIACIÓN EXCEL Y POLÍTICAS</span>
+            </div>
+
+            <div class="operations-grid">
+                <!-- Left: Crisp Ledger Console with Tabs -->
+                <div class="ledger-panel">
+                    <div class="editorial-tabs" role="tablist">
+                        <button type="button" class="ed-tab active" data-tab="tab-manual" role="tab" aria-selected="true">
+                            <span>01</span> Asiento Manual
+                        </button>
+                        <button type="button" class="ed-tab" data-tab="tab-excel" role="tab" aria-selected="false">
+                            <span>02</span> Libro Excel
+                        </button>
+                        <button type="button" class="ed-tab" data-tab="tab-risk" role="tab" aria-selected="false">
+                            <span>03</span> Políticas de Riesgo
+                        </button>
+                    </div>
+
+                    <!-- Tab 1: Manual Registration -->
+                    <div id="tab-manual" class="tab-pane active">
+                        <form id="manualForm" class="ed-form">
+                            <div class="form-row-2">
+                                <div class="field">
+                                    <label for="txDate">FECHA CONTABLE</label>
+                                    <input type="date" id="txDate" required>
+                                </div>
+                                <div class="field">
+                                    <label for="txType">NATURALEZA DEL ASIENTO</label>
+                                    <select id="txType" required>
+                                        <option value="Gasto">Débito / Gasto / Pérdida (-)</option>
+                                        <option value="Ingreso">Crédito / Ingreso / Ganancia (+)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="field">
+                                    <label for="txCategory">CUENTA / CATEGORÍA</label>
+                                    <input type="text" id="txCategory" placeholder="Ej. Trading, Operaciones, Ventas" required>
+                                    <div class="chip-row">
+                                        <button type="button" class="ed-chip" data-cat="Trading">Trading</button>
+                                        <button type="button" class="ed-chip" data-cat="Operaciones">Operaciones</button>
+                                        <button type="button" class="ed-chip" data-cat="Ventas">Ventas</button>
+                                        <button type="button" class="ed-chip" data-cat="Infraestructura">Infraestructura</button>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="txAmount">IMPORTE</label>
+                                    <input type="number" id="txAmount" class="tabular-num" step="0.01" min="0.01" placeholder="0.00" required>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="txDescription">GLOSA / CONCEPTO DEL ASIENTO</label>
+                                <input type="text" id="txDescription" placeholder="Ej. Cierre posición EUR/USD o factura #105" required>
+                            </div>
+
+                            <label class="ed-checkbox">
+                                <input type="checkbox" id="forceOverride">
+                                <span>Autorización excepcional (registrar aunque exceda el techo diario)</span>
+                            </label>
+
+                            <button type="submit" class="btn-charcoal-solid">Asentar en Libro Mayor ↗</button>
+                        </form>
+                        <p id="manualFeedback" class="feedback-msg"></p>
+                    </div>
+
+                    <!-- Tab 2: Excel Upload -->
+                    <div id="tab-excel" class="tab-pane">
+                        <div class="excel-spec-note">
+                            <strong>ESTRUCTURA DEL LIBRO:</strong> Admite archivos <strong class="col-name">.xlsx</strong>, <strong class="col-name">.xls</strong> y <strong class="col-name">.csv</strong> con columnas <strong class="col-name">Fecha</strong>, <strong class="col-name">Tipo</strong>, <strong class="col-name">Categoría</strong>, <strong class="col-name">Descripción</strong> y <strong class="col-name">Monto</strong>.
+                        </div>
+                        <form id="excelForm" class="ed-form">
+                            <label for="excelFile" class="ed-dropzone" id="dropzoneArea">
+                                <span class="dz-badge">IMPORTACIÓN DE AUXILIAR</span>
+                                <strong class="dz-title" id="fileLabelTitle">Seleccionar archivo Excel o arrastrar aquí</strong>
+                                <span class="dz-sub" id="fileLabelSub">Formatos compatibles: .xlsx, .xls, .csv</span>
+                                <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" required>
+                            </label>
+                            <button type="submit" class="btn-emerald-solid btn-full">Conciliar e Importar Datos ↗</button>
+                        </form>
+                        <p id="excelFeedback" class="feedback-msg"></p>
+                    </div>
+
+                    <!-- Tab 3: Risk Parameters -->
+                    <div id="tab-risk" class="tab-pane">
+                        <form id="configForm" class="ed-form">
+                            <div class="form-row-2">
+                                <div class="field">
+                                    <label for="cfgCurrency">MONEDA FUNCIONAL</label>
+                                    <select id="cfgCurrency">
+                                        <option value="$">$ (USD)</option>
+                                        <option value="₡">₡ (CRC)</option>
+                                        <option value="€">€ (EUR)</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="cfgCapital">CAPITAL INICIAL</label>
+                                    <input type="number" id="cfgCapital" class="tabular-num" step="0.01" min="0" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="field">
+                                    <label for="cfgDailyLimit">TECHO DE PÉRDIDA DIARIA</label>
+                                    <input type="number" id="cfgDailyLimit" class="tabular-num" step="0.01" min="0" required>
+                                </div>
+                                <div class="field">
+                                    <label for="cfgSingleLimit">LÍMITE POR PARTIDA INDIVIDUAL</label>
+                                    <input type="number" id="cfgSingleLimit" class="tabular-num" step="0.01" min="0" required>
+                                </div>
+                            </div>
+
+                            <label class="ed-checkbox">
+                                <input type="checkbox" id="cfgCircuitBreaker">
+                                <span>Activar Circuit Breaker (bloquear débitos diarios al alcanzar el techo)</span>
+                            </label>
+
+                            <button type="submit" class="btn-charcoal-solid">Actualizar Políticas de Control ↗</button>
+                        </form>
+                        <p id="configFeedback" class="feedback-msg"></p>
+                    </div>
+                </div>
+
+                <!-- Right: Category Balance Matrix -->
+                <div class="ledger-panel">
+                    <div class="ledger-panel-head">
+                        <div>
+                            <span class="ledger-eyebrow">Balanza de Comprobación por Cuenta</span>
+                            <h3>Resumen por Centro de Costo</h3>
+                        </div>
+                        <span class="pill-outline-dark">CONSOLIDADO</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="ed-table">
+                            <thead>
+                                <tr>
+                                    <th>Cuenta / Categoría</th>
+                                    <th class="num">Asientos</th>
+                                    <th class="num">Créditos (+)</th>
+                                    <th class="num">Débitos (-)</th>
+                                    <th class="num">Saldo Neto</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoryTableBody">
+                                <tr><td colspan="5" class="empty-row">Sin cuentas registradas.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 04: FULL AUDIT LEDGER -->
+        <section id="sec-libro" class="section-block">
+            <div class="section-header-bar">
+                <span class="section-counter"><strong class="counter-bright">04</strong> / 05</span>
+                <span class="section-label">LIBRO MAYOR DE ASIENTOS Y PISTA DE AUDITORÍA</span>
+            </div>
+
+            <div class="ledger-panel">
+                <div class="ledger-toolbar">
+                    <div>
+                        <span class="ledger-eyebrow">Registro Cronológico Verificado</span>
+                        <h3>Libro Mayor de Movimientos</h3>
+                    </div>
+                    <div class="ledger-filters">
+                        <input type="text" id="filterSearch" class="ed-search" placeholder="Filtrar glosa o cuenta...">
+                        <select id="filterType" class="ed-select-sm">
+                            <option value="ALL">Todas las partidas</option>
+                            <option value="Ingreso">Solo Créditos (+)</option>
+                            <option value="Gasto">Solo Débitos (-)</option>
+                        </select>
+                        <button type="button" id="clearAllBtn" class="btn-danger-clean">Limpiar Libro Mayor</button>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="ed-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Naturaleza</th>
+                                <th>Cuenta</th>
+                                <th>Glosa / Descripción</th>
+                                <th class="num">Importe</th>
+                                <th>Origen</th>
+                                <th class="center">Control</th>
+                            </tr>
+                        </thead>
+                        <tbody id="txTableBody">
+                            <tr><td colspan="7" class="empty-row">No hay asientos contables registrados aún.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 05: COMPREHENSIVE USER MANUAL & BUTTON REFERENCE -->
+        <section id="sec-guia" class="section-block">
+            <div class="section-header-bar">
+                <span class="section-counter"><strong class="counter-bright">05</strong> / 05</span>
+                <span class="section-label">MANUAL OPERATIVO Y GUÍA DE USO DE LA PLATAFORMA</span>
+            </div>
+
+            <div class="guide-shell">
+                <div class="guide-intro">
+                    <h2 class="guide-title serif-display">Guía de Operación, Carga de Excel y Resultados</h2>
+                    <p class="guide-lead">
+                        Referencia práctica sobre el funcionamiento de cada control del sistema, el procedimiento para importar auxiliares contables en Excel y los reportes financieros que genera automáticamente la plataforma.
+                    </p>
+                </div>
+
+                <div class="guide-grid">
+                    <!-- Column 1: Excel Upload & Templates -->
+                    <article class="guide-card">
+                        <span class="guide-card-num">I. Conciliación Masiva</span>
+                        <h4 class="serif-display">Dónde subir el Excel y cómo prepararlo</h4>
+                        <ul class="guide-list">
+                            <li>
+                                <strong>1. Descargar la estructura oficial:</strong> En la barra superior derecha, pulse <span class="guide-pill-dark">Plantilla .xlsx ↗</span> para obtener un archivo Excel preconfigurado con las 5 columnas requeridas: <em>Fecha</em>, <em>Tipo</em> (Ingreso o Gasto), <em>Categoría</em>, <em>Descripción</em> y <em>Monto</em>.
+                            </li>
+                            <li>
+                                <strong>2. Ubicación de carga:</strong> Diríjase a la <strong>Sección 03</strong>, haga clic en la pestaña <span class="guide-pill-dark">02 Libro Excel</span> y arrastre su archivo (<code>.xlsx</code>, <code>.xls</code> o <code>.csv</code>) dentro del recuadro punteado <em>"Seleccionar archivo Excel o arrastrar aquí"</em>.
+                            </li>
+                            <li>
+                                <strong>3. Procesamiento automático:</strong> Presione <span class="guide-pill-ref">Conciliar e Importar Datos ↗</span>. El motor validará cada fila, incorporará los asientos al Libro Mayor y actualizará el balance y las gráficas al instante.
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Column 2: Button-by-Button Reference -->
+                    <article class="guide-card">
+                        <span class="guide-card-num">II. Controles y Acciones</span>
+                        <h4 class="serif-display">Función de cada botón del sistema</h4>
+                        <ul class="guide-list">
+                            <li>
+                                <span class="guide-pill-ref">Exportar Estado .xlsx ↗</span> (Barra superior): Genera y descarga un libro de Excel completo con todos los movimientos auditados y su resumen patrimonial para respaldo o presentación externa.
+                            </li>
+                            <li>
+                                <span class="guide-pill-dark">Asentar en Libro Mayor ↗</span> (Pestaña <em>01 Asiento Manual</em>): Registra una operación individual. Incluye accesos rápidos de cuenta (<em>Trading</em>, <em>Operaciones</em>, <em>Ventas</em>, <em>Infraestructura</em>) y la casilla de <em>Autorización excepcional</em> para registrar movimientos que superen el límite diario.
+                            </li>
+                            <li>
+                                <span class="guide-pill-dark">Actualizar Políticas de Control ↗</span> (Pestaña <em>03 Políticas de Riesgo</em>): Define la moneda funcional (<code>$</code>, <code>₡</code>, <code>€</code>), el capital inicial, el techo de pérdida diaria, el límite por partida y activa o desactiva el bloqueo automático <em>Circuit Breaker</em>.
+                            </li>
+                            <li>
+                                <span class="guide-pill-dark">Anular</span> y <span class="guide-pill-dark">Limpiar Libro Mayor</span> (Sección 04): Permiten revertir un asiento puntual desde su fila o reiniciar el libro completo recalculando todos los saldos.
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Column 3: Results & Financial Outputs -->
+                    <article class="guide-card">
+                        <span class="guide-card-num">III. Informes y Métricas</span>
+                        <h4 class="serif-display">Resultados que se obtienen</h4>
+                        <ul class="guide-list">
+                            <li>
+                                <strong>Patrimonio Neto y Flujo Diario (Sección 01):</strong> Cálculo exacto del capital vigente tras consolidar el capital base, los créditos acumulados y los débitos ejecutados en la jornada.
+                            </li>
+                            <li>
+                                <strong>Dictamen de Auditoría y Circuit Breaker (Sección 01):</strong> Diagnóstico automático del nivel de exposición (<em>Normal</em>, <em>Precaución</em> o <em>Crítico</em>), porcentaje de consumo del techo diario y bloqueo preventivo de nuevos egresos al alcanzar el 100% del límite.
+                            </li>
+                            <li>
+                                <strong>Estados Gráficos (Sección 02):</strong> Curva cronológica de evolución del patrimonio y comparativa visual de ingresos frente a egresos por cada centro de costo.
+                            </li>
+                            <li>
+                                <strong>Balanza por Cuenta y Libro Auditado (Secciones 03 y 04):</strong> Agrupación contable por categoría con saldo neto, filtros instantáneos de búsqueda y marcado automático (<em>EXCEDE LÍMITE</em>) en partidas individuales que superan el umbral permitido.
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="guide-footer-note">
+                    <span>FINRISK CORE — Sistema de Control Contable, Auditoría Interna y Gestión de Riesgo Financiero</span>
+                    <span>Todos los cálculos y validaciones se ejecutan en tiempo real sobre el Libro Mayor local.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toastContainer" class="toast-stack" aria-live="polite"></div>
+
+    <script>
+        let currentState = null;
+        let cashflowChartInstance = null;
+        let categoryChartInstance = null;
+
+        function formatMoney(amount, currency) {
+            const num = Number(amount || 0);
+            return `${currency}${num.toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            })}`;
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            toast.className = `toast ${type === "error" ? "toast-error" : ""}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transition = "opacity 0.25s ease";
+                setTimeout(() => toast.remove(), 250);
+            }, 4000);
+        }
+
+        function setFeedback(elementId, message, isError = false) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.className = isError ? "feedback-msg feedback-err" : "feedback-msg feedback-ok";
+        }
+
+        function renderCharts(data) {
+            const cur = data.config.currency;
+            const sortedTxs = [...data.transactions].sort((a, b) => {
+                if (a.tx_date === b.tx_date) return a.id - b.id;
+                return a.tx_date.localeCompare(b.tx_date);
+            });
+
+            const labels = ["APERTURA"];
+            const equitySeries = [Number(data.config.initial_capital)];
+            let runningCapital = Number(data.config.initial_capital);
+
+            sortedTxs.forEach(tx => {
+                const delta = tx.tx_type === "Ingreso" ? Number(tx.amount) : -Number(tx.amount);
+                runningCapital += delta;
+                labels.push(tx.tx_date.slice(5));
+                equitySeries.push(Number(runningCapital.toFixed(2)));
+            });
+
+            if (typeof Chart === "undefined") {
+                const minVal = Math.min(...equitySeries);
+                const maxVal = Math.max(...equitySeries);
+                const range = (maxVal - minVal) || 1;
+                const pts = equitySeries.map((v, i) => {
+                    const x = equitySeries.length === 1 ? 250 : (i / (equitySeries.length - 1)) * 460 + 20;
+                    const y = 180 - ((v - minVal) / range) * 140;
+                    return `${x.toFixed(1)},${y.toFixed(1)}`;
+                }).join(" ");
+
+                document.getElementById("cashflowWrap").innerHTML = `
+                    <svg viewBox="0 0 500 210" style="width:100%;height:100%;">
+                        <polyline fill="none" stroke="#34d399" stroke-width="2.5" points="${pts}" />
+                    </svg>`;
+                return;
+            }
+
+            const textColor = "#9ba0a8";
+            const gridColor = "rgba(216, 220, 226, 0.11)";
+
+            const ctxCash = document.getElementById("cashflowChart").getContext("2d");
+            if (cashflowChartInstance) cashflowChartInstance.destroy();
+
+            cashflowChartInstance = new Chart(ctxCash, {
+                type: "line",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: `Patrimonio Neto (${cur})`,
+                        data: equitySeries,
+                        borderColor: "#34d399",
+                        backgroundColor: "rgba(11, 74, 58, 0.34)",
+                        borderWidth: 2.2,
+                        pointRadius: sortedTxs.length > 25 ? 0 : 3.5,
+                        pointBackgroundColor: "#c9ab72",
+                        fill: true,
+                        tension: 0.2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => ` ${formatMoney(ctx.parsed.y, cur)}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: textColor, font: { family: "Source Sans 3", size: 11 } },
+                            grid: { display: false }
+                        },
+                        y: {
+                            ticks: {
+                                color: textColor,
+                                font: { family: "Source Sans 3", size: 11 },
+                                callback: (val) => `${cur}${val.toLocaleString()}`
+                            },
+                            grid: { color: gridColor }
+                        }
+                    }
+                }
+            });
+
+            const cats = (data.category_summary || []).slice(0, 6);
+            const catLabels = cats.length ? cats.map(c => c.category) : ["Sin datos"];
+            const catIngresos = cats.length ? cats.map(c => c.ingresos) : [0];
+            const catGastos = cats.length ? cats.map(c => c.gastos) : [0];
+
+            const ctxCat = document.getElementById("categoryChart").getContext("2d");
+            if (categoryChartInstance) categoryChartInstance.destroy();
+
+            categoryChartInstance = new Chart(ctxCat, {
+                type: "bar",
+                data: {
+                    labels: catLabels,
+                    datasets: [
+                        {
+                            label: "Créditos (+)",
+                            data: catIngresos,
+                            backgroundColor: "#0f6b54",
+                            borderRadius: 2
+                        },
+                        {
+                            label: "Débitos (-)",
+                            data: catGastos,
+                            backgroundColor: "#4a4f57",
+                            borderRadius: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: "top",
+                            labels: { color: textColor, boxWidth: 12, font: { family: "Source Sans 3", size: 11 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => ` ${ctx.dataset.label}: ${formatMoney(ctx.parsed.y, cur)}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: textColor, font: { family: "Source Sans 3", size: 11 } },
+                            grid: { display: false }
+                        },
+                        y: {
+                            ticks: {
+                                color: textColor,
+                                font: { family: "Source Sans 3", size: 11 },
+                                callback: (val) => `${cur}${val.toLocaleString()}`
+                            },
+                            grid: { color: gridColor }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderDashboard(data) {
+            currentState = data;
+            const cfg = data.config;
+            const m = data.metrics;
+            const cur = cfg.currency;
+
+            const banner = document.getElementById("riskBanner");
+            const riskText = document.getElementById("riskLevelText");
+            const cbBadge = document.getElementById("circuitBreakerBadge");
+            const alertsList = document.getElementById("alertsList");
+            const progressBar = document.getElementById("dailyRiskProgressBar");
+            const pctLabel = document.getElementById("bannerPctLabel");
+
+            banner.className = "ledger-status-box";
+            if (m.risk_level === "CRITICO") {
+                banner.classList.add("status-box-crit");
+                riskText.textContent = "CRÍTICO — TECHO SUPERADO";
+            } else if (m.risk_level === "PRECAUCION") {
+                banner.classList.add("status-box-warn");
+                riskText.textContent = "PRECAUCIÓN — EXPOSICIÓN ALTA";
+            } else {
+                banner.classList.add("status-box-normal");
+                riskText.textContent = "NORMAL — DENTRO DE PARÁMETROS";
+            }
+
+            const clampedPct = Math.min(100, Math.max(0, Number(m.daily_usage_pct || 0)));
+            pctLabel.textContent = `${m.daily_usage_pct}%`;
+            progressBar.style.width = `${clampedPct}%`;
+            if (m.daily_usage_pct >= 100) {
+                progressBar.style.backgroundColor = "#f87171";
+            } else if (m.daily_usage_pct >= 75) {
+                progressBar.style.backgroundColor = "#fbbf24";
+            } else {
+                progressBar.style.backgroundColor = "#34d399";
+            }
+
+            cbBadge.className = "status-pill";
+            if (!cfg.circuit_breaker) {
+                cbBadge.innerHTML = '<span class="dot"></span> CIRCUIT BREAKER: INACTIVO';
+            } else if (m.circuit_breaker_triggered) {
+                cbBadge.classList.add("status-blocked");
+                cbBadge.innerHTML = '<span class="dot"></span> CIRCUIT BREAKER: BLOQUEANDO';
+            } else {
+                cbBadge.classList.add("status-active");
+                cbBadge.innerHTML = '<span class="dot"></span> CIRCUIT BREAKER: ACTIVO';
+            }
+
+            alertsList.innerHTML = "";
+            if (!m.alerts || m.alerts.length === 0) {
+                const li = document.createElement("li");
+                li.textContent = "Todos los indicadores operan dentro de los límites establecidos.";
+                alertsList.appendChild(li);
+            } else {
+                m.alerts.forEach(alertMsg => {
+                    const li = document.createElement("li");
+                    li.textContent = alertMsg;
+                    alertsList.appendChild(li);
+                });
+            }
+
+            document.getElementById("kpiNetBalance").textContent = formatMoney(m.net_balance, cur);
+            document.getElementById("kpiCapitalInfo").textContent = `Capital base inicial: ${formatMoney(m.initial_capital, cur)}`;
+
+            document.getElementById("kpiTodayOutflow").textContent = formatMoney(m.today_gastos, cur);
+            document.getElementById("kpiDailyUsage").textContent = `${m.daily_usage_pct}% de ${formatMoney(cfg.daily_loss_limit, cur)}`;
+
+            document.getElementById("kpiTotalInflow").textContent = formatMoney(m.total_ingresos, cur);
+            document.getElementById("kpiTodayInflow").textContent = `Hoy: ${formatMoney(m.today_ingresos, cur)}`;
+
+            document.getElementById("kpiMaxSingle").textContent = formatMoney(m.max_single_outflow, cur);
+            document.getElementById("kpiSingleLimitInfo").textContent = `Límite op: ${formatMoney(cfg.max_single_tx_limit, cur)}`;
+
+            document.getElementById("cfgCurrency").value = cfg.currency;
+            document.getElementById("cfgCapital").value = cfg.initial_capital;
+            document.getElementById("cfgDailyLimit").value = cfg.daily_loss_limit;
+            document.getElementById("cfgSingleLimit").value = cfg.max_single_tx_limit;
+            document.getElementById("cfgCircuitBreaker").checked = Boolean(cfg.circuit_breaker);
+
+            const catBody = document.getElementById("categoryTableBody");
+            catBody.innerHTML = "";
+            if (!data.category_summary || data.category_summary.length === 0) {
+                catBody.innerHTML = '<tr><td colspan="5" class="empty-row">Sin cuentas registradas.</td></tr>';
+            } else {
+                data.category_summary.forEach(cat => {
+                    const tr = document.createElement("tr");
+                    const netClass = cat.neto >= 0 ? "val-green" : "val-red";
+                    tr.innerHTML = `
+                        <td><strong>${cat.category}</strong></td>
+                        <td class="num tabular-num">${cat.count}</td>
+                        <td class="num tabular-num val-green">${formatMoney(cat.ingresos, cur)}</td>
+                        <td class="num tabular-num val-charcoal">${formatMoney(cat.gastos, cur)}</td>
+                        <td class="num tabular-num ${netClass}">${formatMoney(cat.neto, cur)}</td>
+                    `;
+                    catBody.appendChild(tr);
+                });
+            }
+
+            renderTransactionsTable();
+            renderCharts(data);
+        }
+
+        function renderTransactionsTable() {
+            if (!currentState) return;
+            const cur = currentState.config.currency;
+            const singleLimit = currentState.config.max_single_tx_limit;
+            const typeFilter = document.getElementById("filterType").value;
+            const searchFilter = document.getElementById("filterSearch").value.trim().toLowerCase();
+
+            const filtered = currentState.transactions.filter(tx => {
+                const matchesType = typeFilter === "ALL" || tx.tx_type === typeFilter;
+                const matchesText =
+                    !searchFilter ||
+                    tx.description.toLowerCase().includes(searchFilter) ||
+                    tx.category.toLowerCase().includes(searchFilter);
+                return matchesType && matchesText;
+            });
+
+            const txBody = document.getElementById("txTableBody");
+            txBody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                txBody.innerHTML = '<tr><td colspan="7" class="empty-row">No hay asientos contables que coincidan con el filtro.</td></tr>';
+                return;
+            }
+
+            filtered.forEach(tx => {
+                const tr = document.createElement("tr");
+                const isOversized = tx.tx_type === "Gasto" && singleLimit > 0 && tx.amount > singleLimit;
+                if (isOversized) {
+                    tr.classList.add("row-risk-flag");
+                }
+                const flowBadge = tx.tx_type === "Ingreso"
+                    ? '<span class="flow-tag flow-tag-in">CRÉDITO (+)</span>'
+                    : '<span class="flow-tag flow-tag-out">DÉBITO (-)</span>';
+                const amountClass = tx.tx_type === "Ingreso" ? "val-green" : "val-charcoal";
+                const riskTag = isOversized ? '<span class="flag-exceed">EXCEDE LÍMITE</span>' : "";
+
+                tr.innerHTML = `
+                    <td class="tabular-num">${tx.tx_date}</td>
+                    <td>${flowBadge}</td>
+                    <td><strong>${tx.category}</strong></td>
+                    <td>${tx.description}${riskTag}</td>
+                    <td class="num tabular-num ${amountClass}">${formatMoney(tx.amount, cur)}</td>
+                    <td><span class="src-pill">${tx.source}</span></td>
+                    <td class="center">
+                        <button type="button" class="btn-del-sm" onclick="deleteTx(${tx.id})">Anular</button>
+                    </td>
+                `;
+                txBody.appendChild(tr);
+            });
+        }
+
+        async function fetchDashboard() {
+            try {
+                const res = await fetch("/api/dashboard");
+                const data = await res.json();
+                renderDashboard(data);
+            } catch (err) {
+                showToast("No se pudo conectar con el servidor local.", "error");
+            }
+        }
+
+        async function deleteTx(id) {
+            const res = await fetch(`/api/transactions/${id}`, { method: "DELETE" });
+            const result = await res.json();
+            if (res.ok) {
+                renderDashboard(result.data);
+                showToast("Asiento anulado del libro mayor.");
+            }
+        }
+
+        document.querySelectorAll(".ed-tab").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".ed-tab").forEach(b => {
+                    b.classList.remove("active");
+                    b.setAttribute("aria-selected", "false");
+                });
+                document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+
+                btn.classList.add("active");
+                btn.setAttribute("aria-selected", "true");
+                document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+            });
+        });
+
+        document.querySelectorAll(".ed-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                document.getElementById("txCategory").value = chip.getAttribute("data-cat");
+            });
+        });
+
+        const excelFileInput = document.getElementById("excelFile");
+        const dropzoneArea = document.getElementById("dropzoneArea");
+        const fileLabelTitle = document.getElementById("fileLabelTitle");
+        const fileLabelSub = document.getElementById("fileLabelSub");
+
+        excelFileInput.addEventListener("change", () => {
+            if (excelFileInput.files.length > 0) {
+                const file = excelFileInput.files[0];
+                fileLabelTitle.textContent = file.name;
+                fileLabelSub.textContent = `${(file.size / 1024).toFixed(1)} KB • Archivo listo para conciliación`;
+            }
+        });
+
+        ["dragenter", "dragover"].forEach(evtName => {
+            dropzoneArea.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                dropzoneArea.classList.add("dragover");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(evtName => {
+            dropzoneArea.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                dropzoneArea.classList.remove("dragover");
+            });
+        });
+
+        dropzoneArea.addEventListener("drop", (e) => {
+            if (e.dataTransfer.files.length > 0) {
+                excelFileInput.files = e.dataTransfer.files;
+                const file = e.dataTransfer.files[0];
+                fileLabelTitle.textContent = file.name;
+                fileLabelSub.textContent = `${(file.size / 1024).toFixed(1)} KB • Archivo listo para conciliación`;
+            }
+        });
+
+        document.getElementById("manualForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                tx_date: document.getElementById("txDate").value,
+                tx_type: document.getElementById("txType").value,
+                category: document.getElementById("txCategory").value,
+                amount: document.getElementById("txAmount").value,
+                description: document.getElementById("txDescription").value,
+                force_override: document.getElementById("forceOverride").checked,
+            };
+
+            const res = await fetch("/api/transactions", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            const result = await res.json();
+
+            if (!res.ok) {
+                setFeedback("manualFeedback", result.error || "Asiento rechazado por control de riesgo.", true);
+                showToast(result.error || "Asiento bloqueado.", "error");
+                return;
+            }
+
+            setFeedback("manualFeedback", result.message, false);
+            showToast(result.message);
+            document.getElementById("txAmount").value = "";
+            document.getElementById("txDescription").value = "";
+            document.getElementById("forceOverride").checked = false;
+            renderDashboard(result.data);
+        });
+
+        document.getElementById("excelForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!excelFileInput.files.length) return;
+
+            const formData = new FormData();
+            formData.append("file", excelFileInput.files[0]);
+
+            setFeedback("excelFeedback", "Procesando y conciliando libro Excel...", false);
+            const res = await fetch("/api/upload", {
+                method: "POST",
+                body: formData,
+            });
+            const result = await res.json();
+
+            if (!res.ok) {
+                setFeedback("excelFeedback", result.error || "Error al importar libro.", true);
+                showToast(result.error || "Error en importación Excel.", "error");
+                return;
+            }
+
+            setFeedback("excelFeedback", result.message, false);
+            showToast(result.message);
+            excelFileInput.value = "";
+            fileLabelTitle.textContent = "Seleccionar archivo Excel o arrastrar aquí";
+            fileLabelSub.textContent = "Formatos compatibles: .xlsx, .xls, .csv";
+            renderDashboard(result.data);
+        });
+
+        document.getElementById("configForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                currency: document.getElementById("cfgCurrency").value,
+                initial_capital: document.getElementById("cfgCapital").value,
+                daily_loss_limit: document.getElementById("cfgDailyLimit").value,
+                max_single_tx_limit: document.getElementById("cfgSingleLimit").value,
+                circuit_breaker: document.getElementById("cfgCircuitBreaker").checked,
+            };
+
+            const res = await fetch("/api/config", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            const result = await res.json();
+
+            if (!res.ok) {
+                setFeedback("configFeedback", result.error || "Error al guardar políticas.", true);
+                showToast(result.error || "Error en configuración.", "error");
+                return;
+            }
+
+            setFeedback("configFeedback", result.message, false);
+            showToast(result.message);
+            renderDashboard(result.data);
+        });
+
+        document.getElementById("filterType").addEventListener("change", renderTransactionsTable);
+        document.getElementById("filterSearch").addEventListener("input", renderTransactionsTable);
+
+        document.getElementById("clearAllBtn").addEventListener("click", async () => {
+            if (!confirm("¿Seguro que deseas limpiar todos los asientos del libro mayor?")) return;
+            const res = await fetch("/api/transactions/clear", { method: "DELETE" });
+            const result = await res.json();
+            if (res.ok) {
+                renderDashboard(result.data);
+                showToast("Libro mayor limpiado.");
+            }
+        });
+
+        document.getElementById("txDate").valueAsDate = new Date();
+        fetchDashboard();
+    </script>
+</body>
+</html>
